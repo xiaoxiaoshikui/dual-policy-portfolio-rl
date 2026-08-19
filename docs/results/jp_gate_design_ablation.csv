@@ -1,0 +1,7 @@
+configuration,seeds,mean_return_pct,return_std_pct,mean_mdd_pct,mdd_std_pct,mean_sharpe,sharpe_std,mean_con_share,con_share_std
+strict_mainline,5,165.4,13.2,-27.8,0.5,1.333,0.042,0.210,0.031
+no_predictor,3,148.5,5.3,-27.7,0.7,1.262,0.031,0.196,0.001
+higher_threshold_theta_h_q088,5,143.6,7.8,-27.9,0.5,1.204,0.040,0.144,0.008
+soft_gate,3,149.7,13.0,-27.8,0.7,1.264,0.081,0.200,0.009
+tuner_winner_no_calibration,5,212.1,81.2,-17.6,8.9,1.657,0.501,0.205,0.029
+gate_calibration_primary,5,220.4,68.4,-14.6,8.1,1.733,0.447,0.193,0.020

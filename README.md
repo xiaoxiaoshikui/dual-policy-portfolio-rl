@@ -1,34 +1,58 @@
+<div align="center">
+
 # DRD: Dual-Policy Risk-Aware Reinforcement Learning for Portfolio Management
+
+**An aggressive expert. A conservative expert. A calibrated gate that knows which one to trust.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](requirements.txt)
+[![Status](https://img.shields.io/badge/status-active%20research-orange.svg)](docs/EXPERIMENT_LOG.md)
+
+</div>
+
+---
 
 DRD is a market-level, multi-asset portfolio management framework that pairs two specialized
 reinforcement-learning experts — an **aggressive** direct-allocation policy (RAT-style) and a
 **conservative** direct-allocation policy (EIIE-style) — behind a calibrated risk gate that decides,
 tick by tick, which expert should be in control.
 
-Most single-policy RL portfolio managers optimize one strategy for the whole backtest, which makes
+Most single-policy RL portfolio managers optimize one strategy for an entire backtest, which makes
 them brittle across regime shifts. DRD instead trains two policies that specialize on the regimes
 they are meant to handle, and switches between them with a **HybridRiskGate** that fuses rolling
 CVaR with a learned downside predictor — giving an auditable, threshold-based trigger for defensive
 de-risking instead of a black-box allocation signal.
 
-A paper describing this method in full is currently under double-blind peer review. Citation
-details will be added here once it is public.
+> A paper describing this method in full is currently under double-blind peer review. Citation
+> details will be added here once it is public.
 
-![DRD architecture: online execution (risk gate + policy bank) and offline calibration (candidate-tick specialization)](docs/assets/architecture.png)
+## Highlights
 
-## Method summary
+- **Dual-policy specialization** — the aggressive and conservative experts each train only on the
+  candidate ticks they will actually be asked to act on (*candidate-tick specialization*), instead
+  of diluting one policy across every regime.
+- **Auditable switching** — the `HybridRiskGate` score is a simple, inspectable function of rolling
+  CVaR and a centered downside predictor, thresholded against per-market calibrated bands — not a
+  learned black box.
+- **Execution-aware by construction** — proportional transaction costs, a `no_trade_band`, and a
+  minimum-dwell constraint are part of training and evaluation, not a post-hoc adjustment.
+- **Evaluated under a strict protocol** — five markets (AUS/HK/JP/SG equities + daily crypto),
+  train-period-liquid + sector-cap asset selection, out-of-sample test windows, 5-seed reporting.
 
-- **Policy bank**: an aggressive expert (`RAT`-style direct actor) and a conservative expert
-  (`EIIE`-style direct actor), each trained on the candidate ticks it is meant to govern
-  (*candidate-tick specialization*), so neither policy is diluted by regimes it will never be asked
-  to act in.
-- **HybridRiskGate**: combines rolling CVaR (`ρ_t`) with a centered downside predictor
-  (`max(0, p̂_t − 0.5)`) into a single gate score, thresholded against calibrated `θ_low` / `θ_high`
-  bands to pick the active expert.
-- **Execution controls**: `no_trade_band` and `rebalance_interval` keep turnover and transaction
-  costs in check, and a minimum-dwell constraint prevents rapid mode flapping.
-- **Auto-calibration**: gate thresholds are derived per market from the training-period downside
-  return distribution (`p40` / `p80` quantiles by default) rather than hand-tuned globally.
+## Architecture
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="DRD architecture: online execution through the policy bank and HybridRiskGate, plus offline gate calibration and candidate-tick specialization" width="100%">
+</p>
+
+**Online execution (inference).** Market state feeds both the risk signals (rolling CVaR `ρ_t` and a
+downside predictor `p̂_t`) and the policy bank. The `HybridRiskGate` combines the two risk signals
+into a single score `g_t`, which is thresholded into a mode `m_t`; the portfolio selector then
+executes the aggressive or conservative expert's proposed weights accordingly.
+
+**Offline calibration (training time).** Gate thresholds `θ_low` / `θ_high` are calibrated from the
+training-set gate-score distribution, which defines the candidate ticks each expert specializes on
+— with an explicit exclusion band so no tick leaks into both experts' training sets.
 
 See [`src/agents/drd_v2_trainer.py`](src/agents/drd_v2_trainer.py) and
 [`src/environments/portfolio_env.py`](src/environments/portfolio_env.py) for the implementation, and
@@ -52,12 +76,41 @@ and baseline comparisons in [`docs/results/`](docs/results/)):
 On Japan, the gate-calibrated DRD configuration beats every completed baseline under the same
 strict protocol, including `EIIE-direct` (+168.3%), `Equal-Weight` (+165.2%), and `Buy-and-Hold`
 (+148.8%), while cutting maximum drawdown by more than 20 percentage points relative to
-`EIIE-direct`. Full baseline tables (classical, single-policy RL, and literature-style direct
-baselines) are in [`docs/results/baseline_comparison_strict.csv`](docs/results/baseline_comparison_strict.csv).
+`EIIE-direct`. On daily crypto, DRD improves MDD from −58.7% (`EIIE-direct`, the strongest crypto
+baseline) to −45.9% while also leading on return and Sharpe. Full baseline tables (classical,
+single-policy RL, and literature-style direct baselines) are in
+[`docs/results/baseline_comparison_strict.csv`](docs/results/baseline_comparison_strict.csv).
 
 Results are not uniformly positive: on AUS, DRD remains behind the strongest classical/passive
 baselines on raw return, and daily crypto has a much wider MDD than equities. Both are discussed
 honestly in the experiment log rather than hidden.
+
+### Ablation: gate design (Japan)
+
+The gate's design choices — the downside predictor, the switching threshold, and post-hoc
+calibration — are not incidental; each measurably moves the return/drawdown/variance trade-off
+(`Con Share` = fraction of steps the conservative expert is active):
+
+| Configuration | Seeds | Return | MDD | Sharpe | Con Share |
+|---|---|---|---|---|---|
+| Strict mainline | 5 | 165.4% ± 13.2% | −27.8% ± 0.5% | 1.333 ± 0.042 | 0.210 ± 0.031 |
+| No predictor | 3 | 148.5% ± 5.3% | −27.7% ± 0.7% | 1.262 ± 0.031 | 0.196 ± 0.001 |
+| Higher threshold (θ_high q0.88) | 5 | 143.6% ± 7.8% | −27.9% ± 0.5% | 1.204 ± 0.040 | 0.144 ± 0.008 |
+| Soft gate | 3 | 149.7% ± 13.0% | −27.8% ± 0.7% | 1.264 ± 0.081 | 0.200 ± 0.009 |
+| Tuner winner (no calibration, exploratory) | 5 | 212.1% ± 81.2% | −17.6% ± 8.9% | 1.657 ± 0.501 | 0.205 ± 0.029 |
+| **Gate calibration (primary)** | 5 | **220.4% ± 68.4%** | **−14.6% ± 8.1%** | **1.733 ± 0.447** | 0.193 ± 0.020 |
+
+Removing the downside predictor hurts materially; raising the switching threshold alone pushes the
+model toward an overly aggressive operating point (lower conservative engagement, lower Sharpe).
+Post-hoc gate calibration — binary-searching `θ_high` so the training-period conservative share
+lands in a target range — is the cheapest lever, and it does not require retraining either expert
+from scratch. Full data: [`docs/results/jp_gate_design_ablation.csv`](docs/results/jp_gate_design_ablation.csv).
+
+### Execution realism
+
+Reported returns already account for proportional transaction costs (20bps Japan, 10bps crypto) and
+enforce a `no_trade_band` plus a minimum-dwell constraint on mode switches — the gains above are not
+an artifact of unrealistically frequent, cost-free rebalancing.
 
 ## Repository structure
 
