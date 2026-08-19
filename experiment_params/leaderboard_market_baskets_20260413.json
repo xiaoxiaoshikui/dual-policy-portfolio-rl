@@ -1,0 +1,50 @@
+{
+  "AUS": [
+    "ANZ AU Equity",
+    "BHP AU Equity",
+    "CBA AU Equity",
+    "CSL AU Equity",
+    "MQG AU Equity",
+    "NAB AU Equity",
+    "RIO AU Equity",
+    "TLS AU Equity",
+    "WBC AU Equity",
+    "WES AU Equity"
+  ],
+  "HK": [
+    "700 HK Equity",
+    "5 HK Equity",
+    "941 HK Equity",
+    "388 HK Equity",
+    "1211 HK Equity",
+    "981 HK Equity",
+    "2318 HK Equity",
+    "939 HK Equity",
+    "883 HK Equity",
+    "2388 HK Equity"
+  ],
+  "JP": [
+    "7203 JP Equity",
+    "9984 JP Equity",
+    "9983 JP Equity",
+    "6758 JP Equity",
+    "8035 JP Equity",
+    "6861 JP Equity",
+    "8306 JP Equity",
+    "8316 JP Equity",
+    "7974 JP Equity",
+    "4063 JP Equity"
+  ],
+  "SG": [
+    "DBS SP Equity",
+    "UOB SP Equity",
+    "OCBC SP Equity",
+    "SIA SP Equity",
+    "SGX SP Equity",
+    "SATS SP Equity",
+    "KEP SP Equity",
+    "STE SP Equity",
+    "ST SP Equity",
+    "STM SP Equity"
+  ]
+}

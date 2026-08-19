@@ -1,0 +1,81 @@
+market,asset,sector,train_coverage,train_coverage_ratio,avg_dollar_volume,selected,selection_order,sector_cap_used
+AUS,BHP AU Equity,Materials,3290,1.0,179079148.28556377,True,1.0,2
+AUS,CBA AU Equity,Financials,3290,1.0,163975363.4406749,True,2.0,2
+AUS,CSL AU Equity,Healthcare,3290,1.0,123135894.30735733,True,3.0,2
+AUS,WBC AU Equity,Financials,3290,1.0,114912381.21411467,True,4.0,2
+AUS,NAB AU Equity,Financials,3290,1.0,103890932.11477704,False,,2
+AUS,ANZ AU Equity,Financials,3290,1.0,101864604.01873817,False,,2
+AUS,RIO AU Equity,Materials,3290,1.0,92682676.40749386,True,5.0,2
+AUS,TLS AU Equity,Communication Services,3290,1.0,75461109.98283817,True,6.0,2
+AUS,MQG AU Equity,Financials,3290,1.0,69144814.6532812,False,,2
+AUS,WOW AU Equity,Consumer Staples,3290,1.0,65308149.88138843,True,7.0,2
+AUS,WES AU Equity,Consumer Staples,3290,1.0,60988846.35082484,True,8.0,2
+AUS,WDS AU Equity,Energy,3290,1.0,56637875.39575514,True,9.0,2
+AUS,FMG AU Equity,Materials,3290,1.0,49682543.135922074,False,,2
+AUS,COL AU Equity,Consumer Staples,1044,0.317325,47355854.2345953,False,,2
+AUS,GMG AU Equity,Real Estate,3290,1.0,36737548.87020783,True,10.0,2
+AUS,TCL AU Equity,Industrials,3290,1.0,36323002.34266716,False,,2
+AUS,ORG AU Equity,Energy,3290,1.0,27016828.11889143,False,,2
+AUS,MIN AU Equity,Materials,3290,1.0,18199663.941439025,False,,2
+AUS,IGO AU Equity,Materials,3290,1.0,12268738.794542214,False,,2
+AUS,SVW AU Equity,Industrials,0,0.0,,False,,2
+HK,700 HK Equity,Communication Services,3205,1.0,5045063955.278224,True,1.0,2
+HK,2318 HK Equity,Financials,3205,1.0,1316787168.589795,True,2.0,2
+HK,388 HK Equity,Financials,3205,1.0,1057498235.4443765,True,3.0,2
+HK,939 HK Equity,Financials,3205,1.0,971221920.700162,False,,2
+HK,941 HK Equity,Communication Services,3205,1.0,877000879.7786463,True,4.0,2
+HK,5 HK Equity,Financials,3205,1.0,859310271.710368,False,,2
+HK,1398 HK Equity,Financials,3205,1.0,740260522.9982712,False,,2
+HK,1211 HK Equity,Consumer Discretionary,3205,1.0,582816693.4095314,True,5.0,2
+HK,3988 HK Equity,Financials,3205,1.0,549103610.5344187,False,,2
+HK,981 HK Equity,Information Technology,3205,1.0,508332581.0972044,True,6.0,2
+HK,883 HK Equity,Energy,3205,1.0,462458489.92068,True,7.0,2
+HK,16 HK Equity,Real Estate,3205,1.0,327303189.7133636,True,8.0,2
+HK,1 HK Equity,Industrials,3205,1.0,301126636.1181353,True,9.0,2
+HK,2388 HK Equity,Financials,3205,1.0,206629713.81585902,False,,2
+HK,2 HK Equity,Utilities,3205,1.0,145489705.3853207,True,10.0,2
+HK,3 HK Equity,Utilities,3205,1.0,132014226.19138062,False,,2
+HK,12 HK Equity,Utilities,3205,1.0,99980396.06064655,False,,2
+HK,17 HK Equity,Real Estate,3205,1.0,93506579.97254272,False,,2
+HK,66 HK Equity,Industrials,3205,1.0,92975539.04629922,False,,2
+HK,19 HK Equity,Industrials,3205,1.0,74720477.95640384,False,,2
+JP,1570 JP Equity,ETF,2645,0.826562,111359034073.11531,False,,2
+JP,9984 JP Equity,Communication Services,3200,1.0,60730724129.9709,True,1.0,2
+JP,7203 JP Equity,Consumer Discretionary,3200,1.0,35477283345.68199,True,2.0,2
+JP,7974 JP Equity,Communication Services,3200,1.0,30925304113.198288,True,3.0,2
+JP,6758 JP Equity,Consumer Discretionary,3200,1.0,30195481703.296093,True,4.0,2
+JP,9983 JP Equity,Consumer Discretionary,3200,1.0,28057723926.396034,False,,2
+JP,8306 JP Equity,Financials,3200,1.0,27229197081.220654,True,5.0,2
+JP,8316 JP Equity,Financials,3200,1.0,19382416076.90783,True,6.0,2
+JP,6920 JP Equity,Information Technology,3167,0.989688,18917496662.974014,True,7.0,2
+JP,8035 JP Equity,Information Technology,3200,1.0,17611884231.320835,True,8.0,2
+JP,6861 JP Equity,Information Technology,3200,1.0,14643108555.177517,False,,2
+JP,4063 JP Equity,Materials,3200,1.0,10282717024.093704,True,9.0,2
+JP,8058 JP Equity,Industrials,3200,1.0,10043905053.763361,True,10.0,2
+JP,6367 JP Equity,Industrials,3200,1.0,9409401266.440796,False,,2
+JP,6857 JP Equity,Information Technology,3200,1.0,7139039111.426983,False,,2
+JP,9107 JP Equity,Industrials,3200,1.0,5720706409.972691,False,,2
+JP,6723 JP Equity,Information Technology,3200,1.0,4333957142.634952,False,,2
+JP,6146 JP Equity,Information Technology,3200,1.0,3348307398.3690834,False,,2
+JP,7735 JP Equity,Information Technology,3200,1.0,3271139723.8669586,False,,2
+JP,7003 JP Equity,Industrials,3200,1.0,971138933.3246402,False,,2
+JP,6254 JP Equity,Industrials,3200,1.0,147977425.6066877,False,,2
+SG,DBS SP Equity,Financials,3268,1.0,62340883.62425088,True,1.0,2
+SG,ST SP Equity,Communication Services,3268,1.0,48658436.513297915,True,2.0,2
+SG,UOB SP Equity,Financials,3268,1.0,39446002.60943191,True,3.0,2
+SG,OCBC SP Equity,Financials,3268,1.0,35668020.20150066,False,,2
+SG,GENS SP Equity,Consumer Discretionary,3268,1.0,34980131.08746153,True,4.0,2
+SG,CLI SP Equity,Real Estate,327,0.100061,27877005.470080886,False,,2
+SG,WIL SP Equity,Consumer Staples,3268,1.0,21532960.59609908,True,5.0,2
+SG,KEP SP Equity,Industrials,3268,1.0,19319993.062428188,True,6.0,2
+SG,SGX SP Equity,Financials,3268,1.0,15204263.271256398,False,,2
+SG,SIA SP Equity,Industrials,3268,1.0,14720355.579923857,True,7.0,2
+SG,YZJSGD SP Equity,Industrials,3268,1.0,14412204.164949056,False,,2
+SG,CIT SP Equity,Real Estate,3268,1.0,12934411.422814699,True,8.0,2
+SG,STE SP Equity,Industrials,3268,1.0,9054126.831790907,False,,2
+SG,SCI SP Equity,Utilities,3268,1.0,8853953.350002449,True,9.0,2
+SG,JCNC SP Equity,Industrials,3268,1.0,8276076.646763371,False,,2
+SG,SATS SP Equity,Industrials,3268,1.0,7633839.176123955,False,,2
+SG,UOL SP Equity,Real Estate,3268,1.0,6087234.637410888,True,10.0,2
+SG,THBEV SP Equity,Consumer Staples,3268,1.0,406736.809759573,False,,2
+SG,STM SP Equity,Information Technology,3268,1.0,31239.107105724284,False,,2

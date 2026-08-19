@@ -1,0 +1,30 @@
+{
+  "AUS": {
+    "theta_high": [0.02, 0.021],
+    "theta_low": [0.007, 0.006],
+    "risk_window": [5],
+    "min_dwell_steps": [10, 14],
+    "lambda_risk": [0.6]
+  },
+  "HK": {
+    "theta_high": [0.017, 0.018],
+    "theta_low": [0.008, 0.006],
+    "risk_window": [8],
+    "min_dwell_steps": [8, 10],
+    "lambda_risk": [0.6]
+  },
+  "JP": {
+    "theta_high": [0.018, 0.019],
+    "theta_low": [0.008, 0.006],
+    "risk_window": [5, 7],
+    "min_dwell_steps": [5],
+    "lambda_risk": [0.5]
+  },
+  "SG": {
+    "theta_high": [0.016, 0.017],
+    "theta_low": [0.004, 0.003],
+    "risk_window": [5],
+    "min_dwell_steps": [10, 12],
+    "lambda_risk": [0.7]
+  }
+}

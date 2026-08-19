@@ -1,0 +1,12 @@
+market,protocol,seeds,mean_return_pct,return_std_pct,mean_mdd_pct,mean_sharpe,note
+JP,strict_gate_calibrated,5,220.39,68.44,-14.62,1.7327,strongest completed JP batch under the strict protocol
+JP,strict_mainline,5,165.38,11.84,-27.85,1.3325,stable default strict-protocol reference
+HK,strict_mainline,5,72.12,7.17,-20.81,0.8677,
+AUS,strict_mainline,5,27.69,0.51,-10.10,0.6988,
+SG,strict_mainline,5,52.30,3.54,-13.12,1.1687,
+AUS,fixed_basket,3,40.34,,-8.45,0.9171,
+HK,fixed_basket,3,52.93,,-18.13,0.6435,
+JP,fixed_basket,3,117.00,,-24.68,1.1265,
+SG,fixed_basket,3,64.75,,-15.11,1.4666,
+CRYPTO_DAILY,tuned_gate_more_con_70_pw04,5,60.78,25.98,-45.92,0.4500,strongest completed daily-crypto DRD-v2 variant on return/Sharpe
+CRYPTO_DAILY,tuned_gate_stickier_con_72,5,57.76,17.23,-49.20,0.4257,lower-variance alternative

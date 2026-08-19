@@ -1,0 +1,16 @@
+{
+  "HK": {
+    "theta_high": 0.017,
+    "theta_low": 0.007,
+    "risk_window": 8,
+    "min_dwell_steps": 8,
+    "lambda_risk": 0.6
+  },
+  "JP": {
+    "theta_high": 0.018,
+    "theta_low": 0.008,
+    "risk_window": 5,
+    "min_dwell_steps": 5,
+    "lambda_risk": 0.5
+  }
+}

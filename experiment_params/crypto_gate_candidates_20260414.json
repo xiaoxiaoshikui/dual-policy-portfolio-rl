@@ -1,0 +1,26 @@
+{
+  "baseline_like": {
+    "theta_high_quantile": 0.8,
+    "theta_low_quantile": 0.4,
+    "prediction_weight": 0.03,
+    "min_dwell_steps": 12
+  },
+  "more_con_72": {
+    "theta_high_quantile": 0.72,
+    "theta_low_quantile": 0.35,
+    "prediction_weight": 0.03,
+    "min_dwell_steps": 12
+  },
+  "more_con_70_pw04": {
+    "theta_high_quantile": 0.7,
+    "theta_low_quantile": 0.35,
+    "prediction_weight": 0.04,
+    "min_dwell_steps": 12
+  },
+  "stickier_con_72": {
+    "theta_high_quantile": 0.72,
+    "theta_low_quantile": 0.3,
+    "prediction_weight": 0.03,
+    "min_dwell_steps": 16
+  }
+}

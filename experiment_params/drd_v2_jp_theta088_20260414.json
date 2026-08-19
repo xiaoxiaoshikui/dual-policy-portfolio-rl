@@ -1,0 +1,22 @@
+{
+  "JP": {
+    "auto_calibrate_thresholds": true,
+    "theta_high_quantile": 0.88,
+    "theta_low_quantile": 0.4,
+    "min_dwell_steps": 10,
+    "risk_window": 10,
+    "prediction_weight": 0.025,
+    "agg_updates": 300,
+    "con_updates": 260,
+    "batch_length": 64,
+    "refresh_interval": 20,
+    "learning_rate": 0.001,
+    "no_trade_band": 0.015,
+    "rebalance_interval": 3,
+    "agg_turnover_lambda": 0.008,
+    "agg_cash_drag_lambda": 0.02,
+    "con_turnover_lambda": 0.04,
+    "con_downside_lambda": 0.7,
+    "con_cash_reward_lambda": 0.04
+  }
+}

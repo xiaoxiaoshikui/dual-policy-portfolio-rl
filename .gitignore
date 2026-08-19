@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv*/
+venv/
+env/
+
+# Large / generated research artifacts (produced locally by the scripts in this repo)
+/models/
+/results/
+/archive/
+/data/raw/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log

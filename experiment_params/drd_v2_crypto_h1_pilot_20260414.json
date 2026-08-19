@@ -1,0 +1,22 @@
+{
+  "CRYPTO_H1": {
+    "auto_calibrate_thresholds": true,
+    "theta_high_quantile": 0.8,
+    "theta_low_quantile": 0.4,
+    "min_dwell_steps": 24,
+    "risk_window": 24,
+    "prediction_weight": 0.03,
+    "agg_updates": 320,
+    "con_updates": 280,
+    "batch_length": 96,
+    "refresh_interval": 24,
+    "learning_rate": 0.001,
+    "no_trade_band": 0.02,
+    "rebalance_interval": 6,
+    "agg_turnover_lambda": 0.01,
+    "agg_cash_drag_lambda": 0.02,
+    "con_turnover_lambda": 0.06,
+    "con_downside_lambda": 1.0,
+    "con_cash_reward_lambda": 0.06
+  }
+}

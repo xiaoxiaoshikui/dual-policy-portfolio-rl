@@ -1,0 +1,16 @@
+{
+  "AUS": {
+    "theta_high": [0.021, 0.022],
+    "theta_low": [0.005, 0.006],
+    "risk_window": [5, 7],
+    "min_dwell_steps": [16, 20],
+    "lambda_risk": [0.6, 0.7]
+  },
+  "HK": {
+    "theta_high": [0.018, 0.019, 0.02],
+    "theta_low": [0.01, 0.011],
+    "risk_window": [8, 10],
+    "min_dwell_steps": [4, 6],
+    "lambda_risk": [0.4, 0.5]
+  }
+}

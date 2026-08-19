@@ -1,0 +1,9 @@
+{
+  "CRYPTO": {
+    "theta_high": 0.076109,
+    "theta_low": 0.037945,
+    "risk_window": 10,
+    "min_dwell_steps": 12,
+    "lambda_risk": 0.9
+  }
+}
