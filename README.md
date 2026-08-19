@@ -85,6 +85,24 @@ Results are not uniformly positive: on AUS, DRD remains behind the strongest cla
 baselines on raw return, and daily crypto has a much wider MDD than equities. Both are discussed
 honestly in the experiment log rather than hidden.
 
+<p align="center">
+  <img src="docs/assets/equity_curves.png" alt="Portfolio value and drawdown curves for DRD and all baselines on Japan equity and daily crypto" width="100%">
+</p>
+
+Portfolio value (top) and drawdown depth (bottom) for every method, Japan equity and daily crypto
+test periods; the shaded band is DRD's 5-seed mean ± 1 std. On Japan, DRD tracks the field early and
+then separates with a shallower drawdown and a steeper late-period climb; the strongest classical
+baseline (Mean-Variance) suffers a drawdown past −60% mid-period that DRD avoids.
+
+<p align="center">
+  <img src="docs/assets/main_results.png" alt="Risk-return frontier: drawdown depth vs. total return, marker size scaled by Sharpe ratio, for every method on Japan equity and daily crypto" width="100%">
+</p>
+
+The same results as a risk–return frontier — x-axis is drawdown depth (smaller/left is better), y-axis
+is total return, marker size scales with Sharpe. DRD sits in the top-left on both markets: it is not
+a higher-return outlier bought with extra risk, but a joint improvement on return, drawdown, and
+Sharpe together.
+
 ### Ablation: gate design (Japan)
 
 The gate's design choices — the downside predictor, the switching threshold, and post-hoc
@@ -112,6 +130,42 @@ Reported returns already account for proportional transaction costs (20bps Japan
 enforce a `no_trade_band` plus a minimum-dwell constraint on mode switches — the gains above are not
 an artifact of unrealistically frequent, cost-free rebalancing.
 
+### The gate in context
+
+<p align="center">
+  <img src="docs/assets/regime_showcase.png" alt="DRD's gate score against calibrated thresholds, aligned to portfolio value trajectories on Japan equity and daily crypto" width="100%">
+</p>
+
+A single seed, shown end to end. Top: DRD against the strongest classical baseline (Mean-Variance)
+and the strongest direct-actor baseline (EIIE). Bottom: the underlying gate score `g_t` against its
+calibrated `θ_low` / `θ_high` thresholds, with conservative-mode windows shaded — the switching
+decision is a readable time series aligned to realized price action, not a latent variable inside a
+black box.
+
+<details>
+<summary>Additional analyses (switch-timing direction, walk-forward robustness)</summary>
+
+<p align="center">
+  <img src="docs/assets/gating_event_study.png" alt="5-day forward return delta around gate switch events, by market and switch direction" width="100%">
+</p>
+
+5-day forward return, relative to each market's unconditional mean, in the days following a gate
+switch — split by direction (aggressive→conservative on the left, conservative→aggressive on the
+right). Japan and Hong Kong show the pattern you'd want (de-risking ahead of weaker forward returns,
+re-risking ahead of stronger ones); it is weaker in Singapore and Australia, i.e. switch timing is
+not equally informative in every market.
+
+<p align="center">
+  <img src="docs/assets/walkforward_results.png" alt="DRD vs. an inference-only gate variant (DRD-Offline) across sequential walk-forward windows on Hong Kong and Japan" width="100%">
+</p>
+
+DRD compared against an inference-only variant (`DRD-Offline`: the gate is evaluated but not
+re-calibrated within each window) across sequential walk-forward windows on Hong Kong and Japan. The
+two track closely window to window, which is evidence that DRD's edge comes mainly from the trained
+expert policies and the calibrated gate design, rather than from continually re-fit gate parameters.
+
+</details>
+
 ## Repository structure
 
 ```
@@ -129,7 +183,7 @@ an artifact of unrealistically frequent, cost-free rebalancing.
 ├── notebooks/             # exploratory notebooks
 └── docs/
     ├── EXPERIMENT_LOG.md  # research log: what was tried, what worked, what didn't
-    ├── assets/            # architecture diagram
+    ├── assets/            # architecture diagram + result figures
     └── results/           # curated result summaries (CSV)
 ```
 
