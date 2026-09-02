@@ -6,11 +6,17 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](requirements.txt)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C.svg)](requirements.txt)
 [![Status](https://img.shields.io/badge/status-active%20research-orange.svg)](docs/EXPERIMENT_LOG.md)
+
+**Stack:** Python · PyTorch · Stable-Baselines3 · Gymnasium
 
 </div>
 
 ---
+
+> [!IMPORTANT]
+> **Bottom line:** Under a strict, cost- and constraint-aware backtest protocol, gate-calibrated DRD improves return, drawdown, and Sharpe jointly over every completed baseline on Japan equity and improves drawdown over the strongest baseline on daily crypto — but the gains are not uniform: DRD trails the strongest passive/classical baselines on raw return in Australia, and crypto drawdowns remain much wider than equities'.
 
 DRD is a market-level, multi-asset portfolio management framework that pairs two specialized
 reinforcement-learning experts — an **aggressive** direct-allocation policy (RAT-style) and a
@@ -23,8 +29,20 @@ they are meant to handle, and switches between them with a **HybridRiskGate** th
 CVaR with a learned downside predictor — giving an auditable, threshold-based trigger for defensive
 de-risking instead of a black-box allocation signal.
 
-> A paper describing this method in full is currently under double-blind peer review. Citation
-> details will be added here once it is public.
+## Contents
+
+- [Highlights](#highlights)
+- [Architecture](#architecture)
+- [Headline results](#headline-results)
+- [Repository structure](#repository-structure)
+- [Installation](#installation)
+- [Data](#data)
+- [Reproducing the main results](#reproducing-the-main-results)
+- [Status](#status)
+- [Citation](#citation)
+- [License](#license)
+
+---
 
 ## Highlights
 
@@ -39,7 +57,39 @@ de-risking instead of a black-box allocation signal.
 - **Evaluated under a strict protocol** — five markets (AUS/HK/JP/SG equities + daily crypto),
   train-period-liquid + sector-cap asset selection, out-of-sample test windows, 5-seed reporting.
 
+---
+
 ## Architecture
+
+At a glance — online execution runs market state through the risk signals and the policy bank at
+every tick; offline calibration fits the gate's thresholds once, ahead of training either expert:
+
+```mermaid
+flowchart LR
+    subgraph ONLINE["Online execution (inference)"]
+        direction LR
+        MS["Market state<br/>x_t , w̃_t−1"] --> RS["Risk signals<br/>ρ_t (CVaR), p̂_t (downside)"]
+        RS -->|risk signals| GATE["HybridRiskGate<br/>g_t = ρ_t + λp·[p̂_t − 0.5]₊"]
+        GATE -->|g_t| MODE["Mode m_t<br/>thresholded vs θ_low / θ_high"]
+        MS -. contextual .-> RAT["RAT<br/>aggressive expert"]
+        MS -. contextual .-> EIIE["EIIE<br/>conservative expert"]
+        RAT -->|w_t agg| SEL["Portfolio selector"]
+        EIIE -->|w_t con| SEL
+        MODE -->|m_t| SEL
+        SEL --> EXE["w_t executed"]
+    end
+```
+
+```mermaid
+flowchart LR
+    subgraph OFFLINE["Offline calibration & candidate-tick specialization (training time)"]
+        direction LR
+        TRACE["Gate trace<br/>g_1:T on train set"] --> THRESH["Thresholds<br/>θ_low , θ_high"]
+        THRESH --> CAND["Candidate ticks<br/>T_agg , T_con"]
+        CAND --> TRAINEXP["Expert training<br/>RAT / aggressive · EIIE / conservative"]
+        TRAINEXP --> NOLEAK["No leakage<br/>exclusion band between experts"]
+    end
+```
 
 <p align="center">
   <img src="docs/assets/architecture.svg" alt="DRD architecture: online execution through the policy bank and HybridRiskGate, plus offline gate calibration and candidate-tick specialization" width="100%">
@@ -58,6 +108,8 @@ See [`src/agents/drd_v2_trainer.py`](src/agents/drd_v2_trainer.py) and
 [`src/environments/portfolio_env.py`](src/environments/portfolio_env.py) for the implementation, and
 [`docs/EXPERIMENT_LOG.md`](docs/EXPERIMENT_LOG.md) for the full experimental trail — including the
 failure modes and ablations that motivated each design choice.
+
+---
 
 ## Headline results
 
@@ -81,9 +133,10 @@ baseline) to −45.9% while also leading on return and Sharpe. Full baseline tab
 single-policy RL, and literature-style direct baselines) are in
 [`docs/results/baseline_comparison_strict.csv`](docs/results/baseline_comparison_strict.csv).
 
-Results are not uniformly positive: on AUS, DRD remains behind the strongest classical/passive
-baselines on raw return, and daily crypto has a much wider MDD than equities. Both are discussed
-honestly in the experiment log rather than hidden.
+> [!WARNING]
+> Results are not uniformly positive: on AUS, DRD remains behind the strongest classical/passive
+> baselines on raw return, and daily crypto has a much wider MDD than equities. Both are discussed
+> honestly in the experiment log rather than hidden.
 
 <p align="center">
   <img src="docs/assets/equity_curves.png" alt="Portfolio value and drawdown curves for DRD and all baselines on Japan equity and daily crypto" width="100%">
@@ -143,7 +196,7 @@ decision is a readable time series aligned to realized price action, not a laten
 black box.
 
 <details>
-<summary>Additional analyses (switch-timing direction, walk-forward robustness)</summary>
+<summary><strong>Additional analyses (switch-timing direction, walk-forward robustness)</strong></summary>
 
 <p align="center">
   <img src="docs/assets/gating_event_study.png" alt="5-day forward return delta around gate switch events, by market and switch direction" width="100%">
@@ -165,6 +218,8 @@ two track closely window to window, which is evidence that DRD's edge comes main
 expert policies and the calibrated gate design, rather than from continually re-fit gate parameters.
 
 </details>
+
+---
 
 ## Repository structure
 
@@ -191,6 +246,8 @@ expert policies and the calibrated gate design, rather than from continually re-
 tracked in this repository (see `.gitignore`) — they can grow to several GB per full experiment
 sweep.
 
+---
+
 ## Installation
 
 ```bash
@@ -200,6 +257,8 @@ pip install -r requirements.txt
 ```
 
 Requires Python 3.10+, PyTorch, Stable-Baselines3, and Gymnasium.
+
+---
 
 ## Data
 
@@ -213,6 +272,8 @@ python data/download_crypto_hourly.py   # hourly crypto panel
 
 Expected layout is `data/raw/{market}_top20_ohlcv.xlsx` and `data/raw/crypto_*.parquet` — see the
 paths referenced in `experiment_params/*.json` for the exact filenames each config expects.
+
+---
 
 ## Reproducing the main results
 
@@ -229,12 +290,24 @@ python run_gen2_drd_v2_batch.py \
 the strict-protocol 5-seed mainline. See `docs/EXPERIMENT_LOG.md` for the parameter files behind
 every other reported configuration (gate-calibrated JP, crypto variants, ablations, baselines).
 
+---
+
 ## Status
 
 This is an active research codebase. The dual-policy / DRD-v2 path described above is the current
 mainline; earlier single-policy and dual-PPO baselines remain in the repo as legacy comparison
 points (`train_gen2.py`, `src/agents/dual_ppo_trainer.py`). See `docs/EXPERIMENT_LOG.md` for what is
 still being tuned.
+
+---
+
+## Citation
+
+> [!NOTE]
+> A paper describing this method in full is currently under double-blind peer review. Citation
+> details will be added here once it is public.
+
+---
 
 ## License
 
